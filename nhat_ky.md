@@ -9,6 +9,7 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 | 1 | A | `a657a65` | Auto (Codex) | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Diff mã chỉ thay thân filterByStatus. Ba test A qua; kiểm thêm bằng Node với trạng thái có khoảng trắng, null, số và done kiểu chuỗi hoặc số. |
 | 2 | B | `dc937af` | Auto (Codex) | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Diff mã chỉ thay thân countOverdueByAssignee. Hai test B qua; kiểm thêm tại 23:59 và 00:30 ở Asia/Ho_Chi_Minh và America/Los_Angeles, có tên __proto__ và now sai kiểu. |
 | 3 | C | `375f95e` | Auto (Codex) | `src/tasks.js` | tests 14, pass 12, fail 2 | Giữ | Diff mã chỉ thay thân renameTask. Ba test C qua; kiểm thêm tiêu đề 60 và 61 ký tự, sai kiểu, toàn khoảng trắng và danh sách đóng băng. |
+| - | D | `eb1102d` | Không dùng agent (theo xác nhận của người làm cho lượt làm lại) | - | tests 14, pass 14, fail 0 | Giữ | Người làm xác nhận đã tự viết và tự chạy test. Khi kiểm tra trước lúc đẩy, cả 14 test qua. Nội dung src/tabs.js trùng bản từng có hỗ trợ của Codex được lưu cục bộ. |
 
 ## Yêu cầu đã gửi
 
