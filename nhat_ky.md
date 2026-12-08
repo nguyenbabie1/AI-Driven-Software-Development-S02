@@ -1,10 +1,18 @@
 # Nhật ký giao việc: màn hình việc theo trạng thái
 
+Kiểm tra ban đầu với npm test: tests 14, pass 4, fail 10. Các lần chạy npm test dùng NODE_OPTIONS=--test-isolation=none để tránh lỗi spawn EPERM. Codex thực hiện A–C từ một yêu cầu của người dùng. Các mục Lượt ghi chỉ dẫn áp dụng lần lượt từ đề bài.
+
 Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột Lượt đánh số 1, 2, 3... theo thứ tự gửi. Phần D tự làm: ghi một dòng, cột Lượt ghi `-`, cột Chế độ ghi `Không dùng agent`.
 
 | Lượt | Phần | Commit trước khi giao | Chế độ | Tệp agent đổi | Kết quả npm test | Quyết định | Lý do và bằng chứng |
 |---|---|---|---|---|---|---|---|
 
+| 1 | A | `a657a65` | Auto (Codex) | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Diff mã chỉ thay thân filterByStatus. Ba test A qua; kiểm thêm bằng Node với trạng thái có khoảng trắng, null, số và done kiểu chuỗi hoặc số. |
+
 ## Yêu cầu đã gửi
 
 Chép nguyên văn từng yêu cầu đã gửi cho agent, mỗi lượt một mục `### Lượt n`.
+
+### Lượt 1
+
+Sửa src/filters.js. Lọc theo all, active, done sau khi bỏ khoảng trắng và chuyển về chữ thường. Chỉ done === true là đã xong. Trạng thái không nhận diện được, thiếu hoặc sai kiểu trả toàn bộ việc. Giữ thứ tự, trả mảng mới và giữ dữ liệu gốc.
