@@ -9,6 +9,8 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 
 | 1 | A | `a657a65` | Auto (Codex) | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Diff mã chỉ thay thân filterByStatus. Ba test A qua; kiểm thêm bằng Node với trạng thái có khoảng trắng, null, số và done kiểu chuỗi hoặc số. |
 
+| 2 | B | `dc937af` | Auto (Codex) | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Diff mã chỉ thay thân countOverdueByAssignee. Hai test B qua; kiểm thêm tại 23:59 và 00:30 ở Asia/Ho_Chi_Minh và America/Los_Angeles, có tên __proto__ và now sai kiểu. |
+
 ## Yêu cầu đã gửi
 
 Chép nguyên văn từng yêu cầu đã gửi cho agent, mỗi lượt một mục `### Lượt n`.
@@ -16,3 +18,7 @@ Chép nguyên văn từng yêu cầu đã gửi cho agent, mỗi lượt một m
 ### Lượt 1
 
 Sửa src/filters.js. Lọc theo all, active, done sau khi bỏ khoảng trắng và chuyển về chữ thường. Chỉ done === true là đã xong. Trạng thái không nhận diện được, thiếu hoặc sai kiểu trả toàn bộ việc. Giữ thứ tự, trả mảng mới và giữ dữ liệu gốc.
+
+### Lượt 2
+
+Sửa src/report.js. Đếm việc chưa xong có hạn YYYY-MM-DD trước ngày địa phương của now. Chỉ done === true là đã xong. Bỏ hạn thiếu hoặc trống. Chuẩn hóa tên bằng trim và gộp tên trống hoặc thiếu vào Chưa giao. Trả đối tượng chỉ gồm người có việc quá hạn, giữ dữ liệu gốc và báo lỗi Thời điểm không hợp lệ nếu now không phải Date hợp lệ.
