@@ -6,10 +6,9 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 
 | Lượt | Phần | Commit trước khi giao | Chế độ | Tệp agent đổi | Kết quả npm test | Quyết định | Lý do và bằng chứng |
 |---|---|---|---|---|---|---|---|
-
 | 1 | A | `a657a65` | Auto (Codex) | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Diff mã chỉ thay thân filterByStatus. Ba test A qua; kiểm thêm bằng Node với trạng thái có khoảng trắng, null, số và done kiểu chuỗi hoặc số. |
-
 | 2 | B | `dc937af` | Auto (Codex) | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Diff mã chỉ thay thân countOverdueByAssignee. Hai test B qua; kiểm thêm tại 23:59 và 00:30 ở Asia/Ho_Chi_Minh và America/Los_Angeles, có tên __proto__ và now sai kiểu. |
+| 3 | C | `375f95e` | Auto (Codex) | `src/tasks.js` | tests 14, pass 12, fail 2 | Giữ | Diff mã chỉ thay thân renameTask. Ba test C qua; kiểm thêm tiêu đề 60 và 61 ký tự, sai kiểu, toàn khoảng trắng và danh sách đóng băng. |
 
 ## Yêu cầu đã gửi
 
@@ -22,3 +21,7 @@ Sửa src/filters.js. Lọc theo all, active, done sau khi bỏ khoảng trắng
 ### Lượt 2
 
 Sửa src/report.js. Đếm việc chưa xong có hạn YYYY-MM-DD trước ngày địa phương của now. Chỉ done === true là đã xong. Bỏ hạn thiếu hoặc trống. Chuẩn hóa tên bằng trim và gộp tên trống hoặc thiếu vào Chưa giao. Trả đối tượng chỉ gồm người có việc quá hạn, giữ dữ liệu gốc và báo lỗi Thời điểm không hợp lệ nếu now không phải Date hợp lệ.
+
+### Lượt 3
+
+Sửa src/tasks.js để renameTask trả danh sách mới với đúng việc có id được đổi sang tiêu đề đã trim. Giữ nguyên các trường còn lại và dữ liệu đầu vào. Báo đúng lỗi của đề cho tiêu đề sai kiểu hoặc trống, tiêu đề dài hơn 60 ký tự và mã việc không tồn tại.
